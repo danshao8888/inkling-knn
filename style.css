@@ -1,0 +1,101 @@
+* { box-sizing:border-box }
+:root {--blue:#274fcf;--ink:#282536;--muted:#69656d;--edge:#dbd6c8;--paper:#fffef9}
+body {max-width:1140px;margin:0 auto;padding:0 26px;background:#f4f1e8;color:var(--ink);font:16px Arial,sans-serif}
+header,.line,.logo,nav,.examples,#choices,.name,form {display:flex;align-items:center;justify-content:space-between;gap:12px}
+header {padding:29px 0 38px}
+.logo {font:bold italic 44px Georgia,serif;letter-spacing:-3px;gap:7px}
+button,select,input {font:inherit;color:inherit}
+button,select {border:none;background:none;cursor:pointer;font-size:15px;font-weight:bold;padding:9px 11px;border-radius:10px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid #f59c4b;outline-offset:2px}
+button:hover:not(:disabled) {background:#e9ecfd;color:var(--blue)}
+button:disabled {cursor:default;opacity:.48}
+#saved {border:1px solid var(--edge);background:var(--paper);padding:10px 15px;border-radius:34px}
+#saved b {display:inline-grid;place-items:center;background:#e3eaff;margin-left:6px;color:var(--blue);border-radius:16px;min-width:23px;height:23px}
+main {display:grid;grid-template-columns:1.32fr 1fr;gap:44px}
+.sheet,dialog {position:relative;background:var(--paper);border:1px solid #d9d6cc;border-radius:16px;box-shadow:0 3px 0 #e1dfd7,0 14px 26px #392a100a;padding:22px}
+.sheet:before {content:'';position:absolute;left:38%;width:24%;height:33px;background:repeating-linear-gradient(95deg,#f3cf6240 0 2px,transparent 2px 4px),#fddc7dbd;transform:rotate(-4deg);top:-14px;clip-path:polygon(0% 3%,100% 0%,99% 20%,100% 35%,99% 52%,100% 84%,99% 100%,0 100%,1% 71%,0% 50%,1% 26%)}
+h1,h2 {font-family:Georgia,serif;margin:0;letter-spacing:-.8px}
+h2 {font-size:25px}
+.tools {margin-bottom:14px}
+.tools button {color:var(--muted)}
+#clear {border:1px solid var(--edge);margin-left:6px}
+.paper {position:relative;border:1px solid #e6e2da;border-radius:10px;background:radial-gradient(#d9d9df 1.2px,transparent 1.35px) center center/19px 19px,#fff}
+canvas {display:block;width:100%;aspect-ratio:5/4;touch-action:none;cursor:crosshair}
+#hint {position:absolute;bottom:5%;width:100%;text-align:center;font-size:14px;pointer-events:none;color:var(--muted)}
+.examples {margin-top:18px;font-weight:bold;color:var(--muted);font-size:14px}
+#choices {gap:8px}
+#choices button {width:51px;height:51px;border:1px solid var(--edge);padding:1px;background:#faf9f4}
+#choices button:hover,#choices button[aria-pressed=true] {border-color:var(--blue);background:#e8edff;color:var(--blue)}
+svg {display:block}
+aside {display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-width:0;padding:12px 0 0}
+.cap {font:bold 13px 'Courier New',monospace;letter-spacing:2px;color:var(--blue)}
+#share {font-size:13px;font-weight:bold;background:#dfeac9;border-radius:30px;padding:7px 12px;color:#425332}
+#share.caution {background:#fbe0bf;color:#875118}
+.name {justify-content:flex-start;margin:10px 0 20px}
+h1 {font-size:clamp(58px,6vw,82px);line-height:1.16;letter-spacing:-3px;font-style:italic;position:relative;overflow-wrap:anywhere;max-width:85%}
+h1.long {font-size:38px;letter-spacing:-1px}
+h1::after {content:'';position:absolute;bottom:-2px;left:-2%;width:108%;height:9px;border-radius:50%;background:#f5c858;transform:rotate(-3deg);z-index:-1}
+.name svg {width:54px;align-self:flex-start;flex-shrink:0}
+p {font-size:15px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.neighbors {border-top:1px solid var(--edge);padding-top:22px}
+.neighbors label {font-weight:bold;font-size:15px}
+select {border:1px solid var(--edge);padding:6px;background:var(--paper)}
+#matches {display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:10px;margin-top:18px}
+figure {margin:0;min-width:0;text-align:center}
+figure svg,.blank {background:var(--paper);border-radius:9px;border:1px solid var(--edge);width:100%;height:92px;color:#514b63}
+figcaption {font-size:14px;font-weight:bold;margin:9px 0 4px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+figure small {color:var(--muted);font:13px Consolas,monospace}
+.teach {padding:22px;background:#e3e9fc;border-radius:16px}
+.teach p {color:#545b75;margin-bottom:16px;font-size:14px}
+.tilt {margin-left:auto;cursor:pointer}
+.tilt input {accent-color:var(--blue)}
+input[type=text] {padding:12px 14px;width:0;flex:1;border-radius:9px;border:1px solid #c4cdec;background:#fff}
+.teach button {padding:14px 22px;background:var(--blue);color:#fff}
+.teach button:hover:not(:disabled) {background:#17399e;color:white}
+#notice:not(:empty) {margin-top:12px;font-size:14px;overflow-wrap:anywhere}
+footer {font-size:13px;color:var(--muted);padding:28px 0}
+a {color:inherit;white-space:nowrap}
+dialog {width:min(490px,92vw);max-height:84vh;color:inherit;padding:30px}
+dialog::backdrop {background:#30294c66}
+dialog p {margin-top:20px}
+dialog form {float:right}
+#mine .line {margin-top:9px;background:#f5f2ed;padding:6px 10px;border-radius:12px;overflow-wrap:anywhere}
+#mine svg {width:65px;flex:none}
+@media(max-width:960px){
+  main {gap:22px;grid-template-columns:1.14fr 1fr}
+  .sheet {align-self:center;padding:16px}
+  #choices {gap:5px}
+  #choices button {width:42px;height:42px}
+  .name svg {width:36px}
+  .teach {padding:16px}
+}
+@media(max-width:790px){
+  body {max-width:610px;padding:0 15px}
+  header {padding:17px 0 30px}
+  .logo {font-size:31px;gap:4px;letter-spacing:-2px}
+  .logo svg {width:32px}
+  nav {gap:2px;white-space:nowrap}
+  button,#saved {font-size:12px;padding:6px}
+  #saved b {margin-left:0}
+  main {display:flex;flex-direction:column;gap:15px}
+  .sheet {width:100%;padding:13px}
+  .sheet:before {height:23px}
+  h2 {font-size:21px}
+  .examples {flex-direction:column;gap:6px;margin-top:12px}
+  .examples>span {display:none}
+  #choices {width:100%;gap:5px}
+  #choices button {flex:1;min-width:0;height:auto;aspect-ratio:1}
+  .tools {margin-bottom:10px}
+  aside {gap:18px}
+  .name {margin:5px 0 12px}
+  .neighbors {padding-top:16px}
+  .teach {order:1}
+  footer {font-size:12px}
+}
+@media(max-width:378px){
+  header {gap:4px}
+  .logo svg {display:none}
+  .logo {font-size:27px}
+  .cap {letter-spacing:1px}
+  .teach button {padding:12px}
+}

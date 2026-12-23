@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkling · A teachable sketchbook</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="logo"><svg width="48" viewBox="0 0 52 48" aria-hidden="true">
+    <path d="M5 31Q3 18 14 17Q10 3 25 6Q38 0 38 16Q52 16 46 31Q48 44 27 43Q8 46 5 31" fill="#2952d8"/>
+    <path d="M19 22v6m12-7v6m-11 7q6 4 11-1" stroke="white" stroke-linecap="round" stroke-width="3" fill="none"/>
+  </svg>Inkling</div>
+  <nav><button id="guide">How it works</button><button id="saved">My sketches <b>0</b></button></nav>
+</header>
+<main>
+  <section class="sheet">
+    <div class="line tools"><h2>Sketchpad</h2>
+      <div><button id="rotate" aria-label="Rotate 30 degrees">↻ 30°</button><button id="undo">↶ Undo</button><button id="clear">Clear</button></div></div>
+    <div class="paper">
+      <canvas width="1200" height="960" aria-label="Draw a sketch with your finger, stylus or mouse"></canvas>
+      <span id="hint">Start drawing anywhere</span>
+    </div>
+    <div class="examples"><span>Try a sketch</span><div id="choices"></div></div>
+  </section>
+  <aside>
+    <section class="guess">
+      <div class="line"><span class="cap">MY BEST GUESS</span><span id="share"></span></div>
+      <div class="name">
+        <h1 id="label" aria-live="polite"></h1>
+        <svg viewBox="0 0 70 65" aria-hidden="true"><path stroke="#ed744b" fill="none" stroke-width="5" stroke-linecap="round" d="M14 25L19 6M28 34L52 14M35 48L59 45"/></svg>
+      </div>
+      <p id="detail"></p>
+    </section>
+    <section class="neighbors">
+      <div class="line"><h2>Neighbors</h2><label class="tilt"><input id="tilt" type="checkbox" checked> Allow tilt</label><label>k = <select id="k" aria-label="Neighbor count"><option>1</option><option selected>3</option><option>5</option></select></label></div>
+      <div id="matches"></div>
+    </section>
+    <section class="teach">
+      <h2>Teach me something</h2>
+      <p>Give this drawing a name to add it to my examples.</p>
+      <form id="add">
+        <input type="text" maxlength="22" placeholder="e.g. Rocket" aria-label="Drawing name" required autocomplete="off">
+        <button type="submit">Teach +</button>
+      </form>
+      <div id="notice" role="status"></div>
+    </section>
+  </aside>
+</main>
+<footer class="line"><span id="count"></span><a href="https://github.com/danshao8888/inkling-knn">View source ↗</a></footer>
+<dialog id="about"><form method="dialog"><button>Close ×</button></form><h2>How it works</h2>
+<p>Draw over the example to start fresh. Each stroke adds to your drawing. Try a star, heart, bolt, spiral, cat or smile.</p>
+<p>Inkling centers your drawing and samples 64 points along its lines. It measures the average gap between the closest points in both directions. A smaller distance means more similar shapes.</p>
+<p>Allow tilt tries the original and four rotations up to 30° in each direction. Each example keeps its closest orientation.</p>
+<p>The closest <b>k</b> drawings vote, with extra weight given to closer matches. Vote share shows agreement among these examples. Even 100% can be wrong.</p>
+<p>Draw a new shape and name it. Then draw it again from memory. Add a few variations to help me generalize. Custom sketches stay in this browser.</p></dialog>
+<dialog id="collection"><form method="dialog"><button>Close ×</button></form><h2>My sketches</h2><p>These examples are yours. Remove one to update the classifier immediately.</p><div id="mine"></div></dialog>
+<script src="model.js"></script><script src="sketches.js"></script><script src="app.js"></script>
+</html>
